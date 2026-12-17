@@ -1,0 +1,13 @@
+name : api-loja
+
+services:
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+      # keep the image's musl node_modules; host has glibc binaries
+      - /app/node_modules
+    ports:
+      - 3000:3000
